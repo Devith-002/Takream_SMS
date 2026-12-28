@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS សាកល្បង</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  body{font-family:system-ui,"Khmer OS Siemreap","Noto Sans Khmer",sans-serif;margin:0;background:#f1f5f9;color:#0f172a;line-height:1.8}
+  main{max-width:480px;margin:auto;padding:12px}
+  section{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+  h1{font-size:1.2rem;margin:4px 0 12px} h2{font-size:1rem;margin:0 0 8px}
+  input{width:100%;box-sizing:border-box;padding:10px;font-size:1rem;border:1px solid #cbd5e1;border-radius:8px}
+  button{width:100%;margin-top:8px;padding:12px;font:inherit;border:0;border-radius:8px;background:#1d4ed8;color:#fff}
+  .out{margin-top:8px;white-space:pre-line;word-break:break-word}
+  .ok{color:#15803d}.bad{color:#b91c1c}
+</style>
+</head>
+<body>
+<main>
+  <h1>SMS - ទំព័រសាកល្បង</h1>
+  <section><div id="net" class="out"></div></section>
+
+  <section>
+    <h2>១. ភ្ជាប់ទៅ Google Sheets</h2>
+    <input id="url" type="url" placeholder="ដាក់ Web app URL (បញ្ចប់ដោយ /exec)">
+    <button id="ping">សាកល្បងភ្ជាប់</button>
+    <div id="pingOut" class="out"></div>
+  </section>
+
+  <section>
+    <h2>២. ទីតាំង</h2>
+    <button id="setSchool">យកទីតាំងនេះជាទីតាំងសាលា</button>
+    <button id="check">ពិនិត្យទីតាំងខ្ញុំ</button>
+    <label for="radius">រង្វង់ (ម៉ែត្រ)</label>
+    <input id="radius" type="number" value="150" min="20">
+    <div id="geoOut" class="out"></div>
+  </section>
+
+  <section>
+    <h2>៣. ចុះកំណត់ត្រា (ទោះគ្មានអ៊ីនធឺណិត)</h2>
+    <input id="note" placeholder="សរសេរអ្វីមួយ ឧ. សាកល្បងទី១">
+    <button id="save">រក្សាទុក</button>
+    <button id="send">ផ្ញើកំណត់ត្រាដែលនៅសល់</button>
+    <div id="queueOut" class="out"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
