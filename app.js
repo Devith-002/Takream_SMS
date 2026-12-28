@@ -10,6 +10,7 @@ function show(id, text, good) {
 }
 
 let lastPlace = null;
+const MAX_ACCURACY = 100; // ម៉ែត្រ៖ លើសពីនេះ មិនយកជាការ
 
 function distance(a, b) {
   const R = 6371000, rad = x => x * Math.PI / 180;
@@ -32,8 +33,13 @@ async function geo(setSchool) {
   show('geoOut', 'កំពុងរកទីតាំង...');
   try {
     const here = await locate();
+    if (here.acc > MAX_ACCURACY) {
+      lastPlace = null;
+      return show('geoOut', `ទីតាំងមិនច្បាស់ (ភាពសុក្រឹត ${here.acc} ម)។\nសូមប្រើទូរស័ព្ទ បើក GPS ហើយឈរនៅកន្លែងចំហ រួចសាកម្ដងទៀត។`, false);
+    }
     if (setSchool) store('school', here);
-    const school = load('school', null);
+    const saved = load('school', null);
+    const school = saved && saved.acc <= MAX_ACCURACY ? saved : null;
     if (!school) return show('geoOut', `រកឃើញទីតាំង (ភាពសុក្រឹត ${here.acc} ម)។\nមិនទាន់កំណត់ទីតាំងសាលាទេ។`);
     const d = distance(school, here), radius = Number($('radius').value) || 150;
     lastPlace = { distance: d, accuracy: here.acc };
